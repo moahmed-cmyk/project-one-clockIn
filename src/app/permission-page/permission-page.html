@@ -1,0 +1,52 @@
+<main>
+    <div class="leave-history-container">
+
+        <div class="employee-detail">
+            <h2> Permission List</h2>
+            <div class="filter-clock-section">
+
+            </div>
+            <div class="div-combine-permission-detail">
+                <button class="add-employee" (click)="openDialog(addOrUpdateDialog)">Add Permission</button>
+                <!-- <button class="add-employee" (click)="openDialog(addOrUpdateDialog)">Add Permission & role</button> -->
+            </div>
+
+        </div>
+
+
+        <table class="leave-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Created_at</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of permissions; track $index) {
+                <tr>
+                    <td>{{ item.name}}</td>
+                    <td>{{ item.created_at | date: 'dd-MM-yyyy'}}</td>
+                </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+
+
+    <ng-template #addOrUpdateDialog let-modal>
+
+        <div class="popup-backdrop">
+            <div class="popup">
+                <h3>Add New Permission</h3>
+                <input type="text" [(ngModel)]="newPermission" placeholder="Enter permission name" class="input-genre" />
+                <div class="popup-buttons">
+                    <button class="btn-submit" (click)="submitPermission()">Submit</button>
+                    <button class="btn-cancel" mat-dialog-close type="button">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+    </ng-template>
+</main>

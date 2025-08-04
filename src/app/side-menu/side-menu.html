@@ -1,0 +1,99 @@
+<main>
+    <div>
+
+        <div class="profile-info">
+            <div class="profile-img-container">
+                <img [src]=" this.profileImage" class="profile-img" alt="Profile">
+
+
+                <mat-icon *ngIf="!users?.profile_picture" class="profile-placeholder">
+                    account_circle
+                </mat-icon>
+
+                <input type="file" #fileInput hidden (change)="onFileSelected($event)">
+
+            </div>
+
+            <div class="profile-data">
+                <p class="user-name">{{users?.name}}</p>
+                <p class="user-role">{{users?.role_name}}</p>
+            </div>
+
+        </div>
+
+        <div class="feautures-info">
+
+            <p class="features">Features</p>
+
+            @if (showEmployeeDetailList) {
+            <div class="dashboard-head" [ngClass]="{ 'active': activeTab === 'dashboard' }"
+                (click)="setActive('dashboard')" routerLink="/employee-detail">
+                <div class="icon-box">
+                    <mat-icon>person</mat-icon>
+                </div>
+                <p class="dashboard">Employee Details</p>
+            </div>
+            }
+
+
+            @if (showEmployeeAttendanceList) {
+            <div class="dashboard-head" [ngClass]="{ 'active': activeTab === 'attendance' }"
+                (click)="setActive('attendance')" routerLink="/employee-attendance-page">
+                <div class="icon-box">
+                    <mat-icon>schedule</mat-icon>
+                </div>
+                <p class="dashboard">Employee Attendance</p>
+            </div>
+            }
+
+
+            @if (showUserAttendanceList) {
+            <div class="dashboard-head" [ngClass]="{ 'active': activeTab === 'userAttendance' }"
+                (click)="setActive('userAttendance')" routerLink="/employee-page">
+                <div class="icon-box">
+                    <mat-icon>schedule</mat-icon>
+                </div>
+                <p class="dashboard">User Attendance</p>
+            </div>
+            }
+
+            @if (showRoleList) {
+
+            <div class="dashboard-head" [ngClass]="{ 'active': activeTab === 'roles' }" (click)="setActive('roles')"
+                routerLink="/roles-page">
+                <div class="icon-box">
+                    <mat-icon>group</mat-icon>
+                </div>
+                <p class="dashboard">Roles</p>
+            </div>
+            }
+
+            <!-- <div class="dashboard-head" [ngClass]="{ 'active': activeTab === 'permission' }"
+                (click)="setActive('permission')" routerLink="/permission-page">
+                <div class="icon-box">
+                    <mat-icon>lock</mat-icon>
+                </div>
+                <p class="dashboard">Permission</p>
+            </div> -->
+
+            @if (showPermissionList) {
+
+            <div class="dashboard-head" routerLink="/permissionAndRole"
+                [ngClass]="{ 'active': activeTab === 'permissionRole' }" (click)="setActive('permissionRole')">
+                <div class="icon-box">
+                    <mat-icon>admin_panel_settings</mat-icon>
+                </div>
+                <p class="dashboard">Permission & Role</p>
+            </div>
+            }
+
+        </div>
+    </div>
+
+
+    <button mat-button color="warn" (click)="logOut()" class="logout-btn">
+        <mat-icon>logout</mat-icon>
+        Logout
+    </button>
+
+</main>

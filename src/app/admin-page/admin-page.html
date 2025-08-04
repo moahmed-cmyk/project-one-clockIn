@@ -1,0 +1,253 @@
+<body>
+    <div class="info">
+        <div class="input-info">
+            <select class="input-role-info">
+                <option value="" disabled selected>All Candidates</option>
+                <option></option>
+            </select>
+            <img src="magnifying-glass-solid (1).svg" alt="" class="search-image">
+            <input type="text" placeholder="Search.." class="input-detail">
+        </div>
+        <div class="detail-div">
+
+            <button class="add-employee" (click)="openDialog(addOrUpdateDialog)">Add Employee</button>
+            <button class="clock-in" (click)="checkClock(clockInOrClockOutDialog)"
+                [ngClass]="isClockedIn ? 'clock-out' : 'clock-in'"> {{
+                isClockedIn ? 'Clock Out' : 'Clock In' }}</button>
+
+        </div>
+
+    </div>
+
+    <div class="leave-history-container">
+        <div>
+            <h2>Employee Attendance Details</h2>
+            <button class="export-btn" (click)="toggleFilter()"
+                [ngClass]="{ 'active-btn': showFilters }">Filter</button>
+        </div>
+
+        @if (showFilters) {
+        <div class="input-container animated-filter" [class.show]="showFilters" [class.hide]="!showFilters">
+
+            <div class="search-head">
+                <img src="magnifying-glass-solid (1).svg" alt="" class="search-image-Two">
+                <input type="text" placeholder="Filter By Name" class="input-name">
+            </div>
+            <div class="search-head">
+                <input type="date" placeholder="Filter By Start Date" [(ngModel)]="startDate" (change)="getAttendance()"
+                    class="input-name">
+            </div>
+            <div class="search-head">
+                <input type="date" placeholder="Filter By End Date" (change)="getAttendance()" [(ngModel)]="endDate"
+                    class="input-name">
+            </div>
+
+        </div>
+        }
+
+
+        <table class="leave-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Clock In</th>
+                    <th>Clock Out</th>
+                    <th>Created_at</th>
+                    <th>Created_by</th>
+                    <th>Updated_at</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of attendances; track $index) {
+                <tr>
+                    <td>{{item.name}}</td>
+                    <td>{{item.clock_in| date: 'HH:mm:ss'}}</td>
+                    <td>{{item.clock_out| date: 'HH:mm:ss'}}</td>
+                    <td>{{item.created_at| date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+                    <td>{{item.name}}</td>
+                    <td>{{item.updated_at | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+
+                </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+
+
+</body>
+
+
+<ng-template #addOrUpdateDialog let-modal>
+
+    <main>
+        <div class="glass-card">
+            <div class="div-15">
+                <div>
+
+                    <p class="p-login">Register Employee</p>
+
+                </div>
+                <div class="profile-img-container">
+                    <img *ngIf="profileImage" [src]="profileImage" class="profile-img" alt="Profile">
+                    <mat-icon *ngIf="!profileImage" class="profile-placeholder">account_circle</mat-icon>
+
+                    <input type="file" #fileInput hidden (change)="onFileSelected($event)">
+                    <button type="button" mat-mini-fab color="primary" class="upload-btn" (click)="fileInput.click()">
+                        <mat-icon>camera_alt</mat-icon>
+                    </button>
+
+                </div>
+                <p class="text" *ngIf="isSubmitted && !uploadedImagePath">
+                    <span>Profile picture is required</span>
+                </p>
+
+
+
+                <form [formGroup]="userForm" (ngSubmit)="registerUser(userForm.value)" class="div-4">
+
+                    <div class="div-3">
+                        <p class="p-email">Name</p>
+                        <div class="div-5">
+
+                            <input type="text" placeholder="Enter your Name" formControlName="name" class="input-1"
+                                (input)="checkInput()">
+
+                            <p class="text"
+                                *ngIf="(isSubmitted && userForm.get('name')?.invalid) || userForm.get('name')?.touched">
+                                <span *ngIf="userForm.get('name')?.hasError('required')">The field is required</span>
+                            </p>
+
+                            <!-- <img class="x-btn" src="src\assets\x-btn.svg" *ngIf="showClearButton" (click)="clearInput()"> -->
+                        </div>
+
+                    </div>
+                    <div class="div-3">
+                        <p class="p-email">Email</p>
+                        <div class="div-5">
+                            <img src="assets/email-logo.svg" alt="" class="img-gmail" alt="no image">
+
+                            <input type="email" placeholder="Enter your email address" formControlName="email"
+                                class="input-1" (input)="checkInput()">
+
+                            <p class="text"
+                                *ngIf="(isSubmitted && userForm.get('email')?.invalid) || userForm.get('email')?.touched">
+                                <span *ngIf="userForm.get('email')?.hasError('required')">The field is required</span>
+                                  <span *ngIf="userForm.get('email')?.hasError('pattern')">Enter a valid Gmail address</span>
+                            </p>
+                            <p class="text" *ngIf="emailExists">This email is already registered.</p>
+
+                            <!-- <img class="x-btn" src="assets/x-btn.svg" *ngIf="showClearButton" (click)="clearInput()"> -->
+                        </div>
+
+                    </div>
+
+                    <div class="div-3">
+                        <p class="p-email">Password</p>
+                        <div class="div-5">
+                            <!-- <img src="assets/lock-logo.svg" alt="" class="img-lock"> -->
+
+                            <input [type]="isPasswordVisible ? 'text' : 'password'" placeholder="Enter your password"
+                                formControlName="password" class="input-1">
+
+                            <p class="text"
+                                *ngIf="(isSubmitted && userForm.get('password')?.invalid) || userForm.get('password')?.touched">
+                                <span *ngIf="userForm.get('password')?.hasError('required')">Minimum character of
+                                    password
+                                    is
+                                    six
+                                </span>
+                            </p>
+
+                            <!-- <img class="img-hide" -->
+                            <!-- [src]="isPasswordVisible ? 'assets/eye-solid.svg' : 'assets/hide-logo.svg'"
+                            (click)="togglePasswordVisibility()" alt="Toggle visibility"> -->
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- <div class="div-3">
+                    <p class="p-email">Role</p>
+                    <div class="div-5">
+
+                        <input type="text" placeholder="Enter the Role" formControlName="role" class="input-3"
+                            (input)="checkInput()">
+
+                        <p class="text"
+                            *ngIf="(isSubmitted && userForm.get('role')?.invalid) || userForm.get('role')?.touched">
+                            <span *ngIf="userForm.get('role')?.hasError('required')">The field is required</span>
+                        </p>
+
+                        <img class="x-btn" src="assets/x-btn.svg" *ngIf="showClearButton" (click)="clearInput()">
+                    </div>
+
+                </div> -->
+
+                    <mat-form-field appearance="fill" class="full-width">
+                        <mat-label>Role</mat-label>
+                        <mat-select formControlName="role">
+                            <mat-option value="" disabled>Select Role</mat-option>
+                            @for (item of roles; track $index) {
+                            <mat-option [value]="item.id">{{item.name}}</mat-option>
+                            }
+
+
+                        </mat-select>
+                    </mat-form-field>
+
+                    <p class="text"
+                        *ngIf="(isSubmitted && userForm.get('role')?.invalid) || userForm.get('role')?.touched">
+                        <span *ngIf="userForm.get('role')?.hasError('required')">The field is required</span>
+                    </p>
+
+
+                    <div class="div-update">
+
+                        <button class="btn-cancel" mat-dialog-close type="button">Cancel</button>
+                        <button class="btn-login" type="submit">Click To Register</button>
+                    </div>
+
+
+                </form>
+
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+    </main>
+</ng-template>
+
+<ng-template #clockInOrClockOutDialog let-modal>
+    <form class="example-form">
+        <mat-form-field class="example-full-width">
+            <mat-label>Select User</mat-label>
+            <input type="text" placeholder="Enter User Name" aria-label="Number" matInput [formControl]="myControl"
+                [matAutocomplete]="auto" [(ngModel)]="searchText" (input)="onSearchChange()" [disabled]="isClockedIn">
+            <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" (optionSelected)="onUserSelected($event)">
+                @for (user of users; track user.id) {
+                <mat-option [value]="user.name">{{ user.name }}</mat-option>
+                }
+            </mat-autocomplete>
+
+        </mat-form-field>
+        <button class="clock-in" (click)="toggleClock()" [ngClass]="isClockedIn ? 'clock-out' : 'clock-in'"> {{
+            isClockedIn ? 'Clock Out' : 'Clock In' }}</button>
+        <div class="timer-container" *ngIf="isClockedIn">
+            <div class="timer-display">{{ timer }}</div>
+        </div>
+
+    </form>
+
+
+
+
+</ng-template>

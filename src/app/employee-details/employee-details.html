@@ -1,0 +1,101 @@
+<main>
+    <div class="leave-history-container">
+
+        <div class="employee-detail">
+            <h2>Employee Details</h2>
+            <div class="filter-clock-section">
+
+                <mat-form-field class="example-form-field">
+                    <mat-label> Search By Name</mat-label>
+                    <input matInput type="text" [(ngModel)]="searchText" (input)="onSearchChange()">
+                    <!-- @if (value) { -->
+                    <!-- } -->
+                </mat-form-field>
+                <div class="timer-section">
+
+                    <div class="timer-container" *ngIf="isClockedIn">
+                        <div class="timer-display">{{ timer }}</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <table class="leave-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (user of user; track $index) {
+
+                <tr>
+                    <td>{{ user.name}}</td>
+                    <td>{{ user.email}}</td>
+                    <td>{{ user.roleName}}</td>
+                    @if (updatePrivileges) {
+                    <td>
+                        <mat-icon class="edit-icon-color" (click)="openEditPopup(user,editRoleDialog)">edit</mat-icon>
+                    </td>
+                    }
+                </tr>
+                }
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <ng-template #editRoleDialog>
+        <div class="popup">
+            <h3>Update Role Name</h3>
+
+            <mat-form-field class="example-form-field">
+                <mat-label>Enter Name</mat-label>
+                <input matInput [(ngModel)]="editName.name" />
+            </mat-form-field>
+            <!-- <mat-form-field class="example-form-field">
+                <mat-label>Enter Email</mat-label>
+                <input matInput [(ngModel)]="editName.email" />
+            </mat-form-field> -->
+
+            <form class="example-form">
+                <mat-form-field class="example-full-width">
+                    <mat-label>Email</mat-label>
+                    <input type="email" matInput [formControl]="emailFormControl" [errorStateMatcher]="matcher"
+                        placeholder="Ex. pat@example.com" [(ngModel)]="editName.email">
+                    <mat-hint>Errors appear instantly!</mat-hint>
+                    @if (emailFormControl.hasError('email') && !emailFormControl.hasError('required')) {
+                    <mat-error>Please enter a valid email address</mat-error>
+                    }
+                    @if (emailFormControl.hasError('required')) {
+                    <mat-error>Email is <strong>required</strong></mat-error>
+                    }
+                </mat-form-field>
+            </form>
+
+
+            <mat-form-field class="example-full-width">
+                <mat-label>Select Role</mat-label>
+                <mat-select type="text" [(ngModel)]="editName.role" name="selectRole" placeholder="Enter Role Name"
+                    matInput>
+                    @for (role of roles; track $index) {
+                    <mat-option [value]="role.id">{{role.name}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+
+
+            <div class="popup-buttons">
+                <button class="btn-submit" (click)="roleUpdate()"  [disabled]="emailFormControl.invalid">Submit</button>
+                <button class="btn-cancel" (click)="closeDialog()">Cancel</button>
+            </div>
+        </div>
+    </ng-template>
+
+</main>

@@ -1,0 +1,72 @@
+<main>
+    <div class="leave-history-container">
+
+        <div class="employee-detail">
+            <h2> Roles</h2>
+            <div class="filter-clock-section">
+
+            </div>
+
+            <button class="add-employee" (click)="openDialog(addOrUpdateDialog)">Add Role</button>
+        </div>
+
+
+        <table class="leave-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Created_at</th>
+                    <th>Actions</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @for (role of roles; track $index) {
+
+                <tr>
+                    <td>{{ role.name}}</td>
+                    <td>{{ role.created_at | date: 'dd-MM-yyyy'}}</td>
+                    <td>
+                        <mat-icon class="edit-icon-color" (click)="openEditPopup(role, editRoleDialog)">edit</mat-icon>
+                    </td>
+                </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+
+
+    <ng-template #addOrUpdateDialog >
+
+        <div class="popup-backdrop">
+            <div class="popup">
+                <h3>Add New Role</h3>
+                <input type="text" [(ngModel)]="newRole" placeholder="Enter Role name" class="input-genre" />
+                <div class="popup-buttons">
+                    <button class="btn-submit" (click)="submitGenre()">Submit</button>
+                    <button class="btn-cancel" mat-dialog-close type="button">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+    </ng-template>
+
+
+<ng-template #editRoleDialog>
+  <div class="popup">
+    <h3>Update Role Name</h3>
+
+    <mat-form-field class="example-form-field">
+      <mat-label>Enter Role Name</mat-label>
+      <input matInput [(ngModel)]="editRole.name" />
+    </mat-form-field>
+
+    <div class="popup-buttons">
+      <button class="btn-submit" (click)="roleUpdate()">Submit</button>
+      <button class="btn-cancel" (click)="closeDialog()">Cancel</button>
+    </div>
+  </div>
+</ng-template>
+
+</main>

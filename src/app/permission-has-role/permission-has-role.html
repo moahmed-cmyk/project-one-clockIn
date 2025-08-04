@@ -1,0 +1,133 @@
+<body>
+    <main>
+        <!-- <div class="leave-history-container">
+
+        <div class="employee-detail">
+            <h2> Permission & Role List</h2>
+            <div class="filter-clock-section">
+
+            </div>
+            <div class="div-combine-permission-detail">
+                <button class="add-employee" (click)="openDialog(addOrUpdateDialog)">Add Permission & Role</button>
+            </div>
+
+        </div>
+
+
+        <table class="leave-table">
+            <thead>
+                <tr>
+                    <th>Permission Name</th>
+                    <th>Role Name</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of permissionsRole; track $index) {
+                <tr>
+                    <td>{{ item.permission_name+' '+ item.actions}}</td>
+                    <td>{{ item.role_name }}</td>
+                </tr>
+                }
+
+            </tbody>
+        </table>
+    </div> -->
+        <!-- 
+    <ng-template #addOrUpdateDialog let-modal>
+
+        <div class="popup-backdrop">
+            <div class="popup">
+                <h3>Add Permission To The Role </h3>
+
+                <form class="example-form">
+                    <mat-form-field class="example-full-width" appearance="fill">
+                        <mat-label>Role</mat-label>
+                        <input type="text" matInput placeholder="Select role" [formControl]="roleControl"
+                            [matAutocomplete]="autoRole" (input)="onSearchChange()">
+                        <mat-autocomplete autoActiveFirstOption #autoRole="matAutocomplete">
+                            <mat-option *ngFor="let role of filteredRoles | async" [value]="role.name">
+                                {{ role.name }}
+                            </mat-option>
+                        </mat-autocomplete>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width" appearance="fill">
+                        <mat-label>Permission</mat-label>
+                        <input type="text" matInput placeholder="Select permission" [formControl]="permissionControl"
+                            [matAutocomplete]="autoPermission" (input)="onSearchChanges()">
+                        <mat-autocomplete autoActiveFirstOption #autoPermission="matAutocomplete">
+                            <mat-option *ngFor="let permission of filteredPermissions | async"
+                                [value]="permission.name">
+                                {{ permission.name + permission.actions}}
+                            </mat-option>
+                        </mat-autocomplete>
+                    </mat-form-field>
+                </form>
+                <div class="popup-buttons">
+                    <button class="btn-submit" type="submit" (click)="submitPermission()">Submit</button>
+                    <button class="btn-cancel" mat-dialog-close type="button">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </ng-template> -->
+
+
+
+
+
+
+
+        <!-- <select>
+        <option *ngFor="let role of roles" [(ngModel)]="selectedRoleId" [value]="role.id">{{ role.name }}</option>
+    </select> -->
+        <form class="example-form">
+            <mat-form-field class="example-full-width">
+                <mat-label>Select Role</mat-label>
+                <mat-select type="text" [(ngModel)]="selectedRoleId" name="selectRole" placeholder="Enter Role Name"
+                    matInput (valueChange)="onRoleChange($event)">
+                    @for (role of roles; track $index) {
+                    <mat-option [value]="role.id">{{role.name}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+        </form>
+
+<div class="div-one">
+  <table class="permission-table">
+    <thead>
+      <tr>
+        <th>Module Name</th>
+        <th>List</th>
+        <th>Create</th>
+        <th>Update</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (perm of allPermissions; track $index) {
+        <tr>
+          <td>{{ perm.name }}</td>
+          @for (item of perm.actions; track $index) {
+            <td>
+              <input
+                type="checkbox"
+                [(ngModel)]="item.isChecked"
+                (change)="accessPrivileges(perm, item)"
+              />
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="action-btn">
+    <button (click)="submitPermissions()">Save Permissions</button>
+  </div>
+</div>
+
+    </main>
+</body>

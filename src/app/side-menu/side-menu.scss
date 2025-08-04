@@ -1,0 +1,197 @@
+main {
+    background-color: #121c3e;
+    width: 100%;
+    padding-inline: 22px;
+    padding-top: 47px;
+    padding-bottom: 22px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.profile-card {
+    width: 250px;
+    text-align: center;
+    padding: 16px;
+    margin: auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-img-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.profile-placeholder {
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+    object-fit: cover;
+    font-size: 108px;
+    color: #ccc;
+    background-color: #f1f1f1;
+
+}
+
+.profile-img {
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+    object-fit: cover;
+    font-size: 108px;
+    color: #ccc;
+    background-color: #f1f1f1;
+}
+
+.upload-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    padding-block: -20px;
+    height: 27px;
+    border-radius: 4px;
+    width: 30px;
+
+}
+
+.profile-data {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.user-name {
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.user-role {
+    font-weight: 300;
+    font-size: 11px;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    justify-content: start;
+}
+
+.icon-box {
+    border-radius: 50%;
+    border-radius: 50%;
+
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon-box mat-icon {
+    color: white;
+}
+
+.dashboard {
+
+    color: white;
+    font-weight: 400;
+    font-size: 14px;
+        text-wrap-mode: nowrap;
+}
+
+.dashboard-head {
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    gap: 8px;
+}
+
+.features {
+    color: white;
+    font-size: 12px;
+}
+
+.feautures-info {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 11px;
+    margin-top: 24px;
+}
+
+.logout-icon mat-icon {
+    color: white;
+}
+
+.logout-btn {
+    padding-inline: 21px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    width: 100%;
+    height: 34px;
+    font-size: 12px;
+    font-weight: 600;
+    justify-content: center;
+    margin-top: 22rem;
+
+}
+
+
+.logout-btn:hover {
+    cursor: pointer;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.dashboard-head {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.5s;
+    padding-inline: 8px;
+    margin-top: 7px;
+}
+
+.dashboard-head .dashboard,
+.dashboard-head mat-icon {
+    color: white;
+    transition: color 0.3s;
+}
+
+.dashboard-head:hover {
+    background-color: #ffc20e;
+}
+
+.dashboard-head:hover .dashboard,
+.dashboard-head:hover mat-icon {
+    color: black;
+}
+
+.dashboard-head.active {
+    background-color: #ffc20e;
+}
+
+.dashboard-head.active .dashboard,
+.dashboard-head.active mat-icon {
+    color: black;
+}
+
+.dashboard-head.active .attendance,
+.dashboard-head.active mat-icon {
+    color: black;
+}

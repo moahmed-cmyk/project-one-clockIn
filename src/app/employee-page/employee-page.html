@@ -1,0 +1,67 @@
+<main>
+
+
+
+    <div class="leave-history-container">
+
+        <div class="employee-detail">
+            <h2>Employee Details</h2>`
+            <div class="filter-clock-section">
+                <!-- <button class="export-btn" (click)="toggleFilter()"
+                    [ngClass]="{ 'active-btn': showFilters }">Filter</button> -->
+                <div class="timer-section">
+                    <button class="clock-in" (click)="toggleClock()" [ngClass]="isClockedIn ? 'clock-out' : 'clock-in'">
+                        {{
+                        isClockedIn ? 'Clock Out' : 'Clock In' }}</button>
+                    <div class="timer-container" *ngIf="isClockedIn">
+                        <div class="timer-display">{{ timer }}</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        @if (showFilters) {
+        <div class="input-container animated-filter" [class.show]="showFilters" [class.hide]="!showFilters">
+            <div class="search-head">
+                <input matInput [matDatepicker]="startPicker" [(ngModel)]="startDate" name="startDate">
+                <mat-hint>MM/DD/YYYY</mat-hint>
+                <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+                <mat-datepicker #startPicker></mat-datepicker>
+            </div>
+            <div class="search-head">
+                <input matInput [matDatepicker]="endPicker" [(ngModel)]="endDate" name="endDate">
+                <mat-hint>MM/DD/YYYY</mat-hint>
+                <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
+                <mat-datepicker #endPicker></mat-datepicker>
+            </div>
+        </div>
+        }
+
+
+        <table class="leave-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Clock In</th>
+                    <th>Clock Out</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of user">
+                    <td>{{ item.created_at | date: 'dd-MM-yyyy' }}</td>
+                    <td>{{ item.clock_in | date: 'HH:mm:ss' }}</td>
+                    <td>{{ item.clock_out | date: 'HH:mm:ss' }}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="pagination">
+            <button (click)="prevPage()" [disabled]="pageIndex === 0">Previous</button>
+            <span>Page {{ pageIndex + 1 }}</span>
+            <button (click)="nextPage()" [disabled]="(pageIndex + 1) * pageSize >= totalItems">Next</button>
+        </div>
+    </div>
+
+
+</main>

@@ -1,0 +1,644 @@
+body {
+
+    background-color: #e3edf9;
+    width: 100%;
+    padding-inline: 29px;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    justify-content: center;
+}
+
+.btn-cancel {
+    background-color: red;
+    width: 100%;
+    color: white;
+    padding-block: 10px;
+    border-radius: 14px;
+    font-size: 14px;
+    border: none;
+}
+
+.btn-cancel:hover {
+    cursor: pointer;
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    width: 300px;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+.icon-search {
+
+    color: grey;
+}
+
+.search-button {
+    border: none;
+    background-color: white;
+}
+
+.search-image {
+
+    position: absolute;
+    max-width: 20px;
+    top: 63px;
+    left: 436px;
+}
+
+.input-info {
+    position: relative;
+}
+
+.input-detail {
+    padding-block: 15px;
+    width: 21rem;
+    font-weight: 500;
+    text-spacing-trim: 10px;
+    font-size: 16px;
+    padding-left: 20px;
+    outline: none;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border: none;
+    margin-top: 50px;
+}
+
+.input-role-info {
+    background-color: #253d90;
+    color: white;
+    padding-block: 13px;
+    font-size: 14px;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    padding-inline: 15px;
+}
+
+.add-employee {
+
+    background-color: #253d90;
+    border: nonee;
+    border: none;
+    color: white;
+    padding-block: 12px;
+    padding-inline: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    word-spacing: 3px;
+    letter-spacing: 1px;
+    border-radius: 5px;
+}
+
+.add-employee:hover {
+    background-color: #ffc20e;
+    transition: 0.3s;
+    cursor: pointer;
+    color: black;
+}
+
+.clock-in {
+    background-color: green;
+    border: nonee;
+    border: none;
+    color: white;
+    padding-block: 12px;
+    padding-inline: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    word-spacing: 3px;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    padding-inline: 28px;
+}
+
+.clock-in:hover {
+    cursor: pointer;
+}
+
+.info {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.detail-div {
+    display: flex;
+    gap: 16px;
+}
+
+.clock-in {
+    background-color: green;
+    color: white;
+
+}
+
+.active-btn {
+    background-color: #ffc20e;
+    color: black;
+}
+
+/* Clock Out style */
+.clock-out {
+    background-color: red;
+    color: white;
+}
+
+.example-form {
+  min-width: 150px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.example-full-width {
+  width: 100%;
+}
+
+//table design
+
+
+.leave-history-container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    font-family: sans-serif;
+}
+
+.leave-history-container h2 {
+    margin: 0px 0 20px;
+    font-size: 20px;
+}
+
+.export-btn {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    color: white;
+    padding: 10px 26px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    background-color: #253d90;
+    transition: background-color 0.3s ease;
+}
+
+.leave-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: white;
+}
+
+.leave-table thead {
+    background-color: #d5e4f8;
+}
+
+.leave-table th,
+.leave-table td {
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.leave-table tbody tr:nth-child(even) {
+    background-color: #f7faff;
+}
+
+.action-btn {
+    background-color: #163baa;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.input-name {
+    background-color: #d5e4f8;
+    border: none;
+    padding-block: 10px;
+    border-radius: 5px;
+    padding-left: 19px;
+    color: black;
+    font-weight: 600;
+    margin-bottom: 20px;
+
+}
+
+.search-image-Two {
+    position: absolute;
+    max-width: 15px;
+    top: 11px;
+    left: 166px;
+}
+
+.search-image-three {
+    position: absolute;
+    max-width: 15px;
+    top: 74px;
+    left: 186px;
+}
+
+.search-head-three {
+    position: relative;
+}
+
+.input-container {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-rows: 2, 1fr;
+}
+
+.search-head {
+    position: relative;
+}
+
+.animated-filter {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.animated-filter.show {
+    max-height: 500px;
+    opacity: 1;
+}
+
+.animated-filter.hide {
+    max-height: 0;
+    opacity: 0;
+}
+
+//table design 
+
+
+// background-color: #d5e4f8;
+// border: none;
+// padding-block: 10px;
+// border-radius: 5px;
+// padding-left: 19px;
+// color: black;
+// font-weight: 600;
+
+
+
+.div-4 {
+    display: flex;
+    justify-content: center;
+}
+
+.banner {
+    max-width: 40rem;
+}
+
+
+
+
+.select-1 {
+    width: 100%;
+    padding-block: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    padding-left: 9px;
+    font-weight: 500;
+    border-color: #222222;
+    margin-top: 10px;
+}
+
+.x-btn {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    margin-left: 5px;
+}
+
+
+.div-5 {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.input-1 {
+    border: solid gray 2px;
+    outline: none;
+    border-radius: 8px;
+    padding-left: 36px;
+    padding-block: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    width: 22rem;
+}
+
+.img-gmail {
+    position: absolute;
+    padding-left: 26px;
+    max-width: 16px;
+    left: -12px;
+    top: 15px;
+}
+
+.x-btn {
+    position: absolute;
+    right: 18px;
+    top: 17px;
+    max-width: 10px;
+}
+
+.div-3 {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.div-4 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.div-update {
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    gap: 14px;
+}
+
+main {
+    font-family: "Segoe UI", sans-serif;
+}
+
+.input-3 {
+    width: 100%;
+    padding-block: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    padding-left: 9px;
+    font-weight: 500;
+    border-color: #222222;
+}
+
+.p-select {
+    margin: 0;
+}
+
+.div-16 {
+    width: 100%;
+}
+
+.p-login {
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 19px;
+    color: #3341bf;
+    font-size: 30px;
+}
+
+
+span {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.img-user {
+    position: absolute;
+    padding-left: 26px;
+    max-width: 14px;
+    left: -10px;
+    top: 11px;
+}
+
+
+.p-email {
+    margin-bottom: 7px;
+    font-size: 15px;
+    margin-top: 0;
+    font-weight: 500;
+    color: black;
+}
+
+.img-lock {
+    position: absolute;
+    padding-left: 26px;
+    max-width: 16px;
+    left: -12px;
+    top: 11px;
+}
+
+.img-hide {
+    position: absolute;
+    right: 18px;
+    max-width: 15px;
+    top: 16px;
+}
+
+.div-7 {
+    display: flex;
+    gap: 5px;
+    color: #bab1b1;
+}
+
+.div-6 {
+    display: flex;
+    align-self: end;
+}
+
+.btn-login {
+    background-color: #3341bf;
+    width: 100%;
+    color: white;
+    padding-block: 10px;
+    border-radius: 14px;
+    font-size: 14px;
+    margin-top: 10px;
+    border: none;
+}
+
+.btn-login:hover {
+    opacity: 0.7;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+
+.img-google {
+    max-width: 16px;
+}
+
+.div-8 {
+    position: relative;
+    display: flex;
+    width: 100%;
+}
+
+.btn-google {
+    border: solid darkgray 2px;
+    width: 100%;
+    font-size: 14px;
+    color: #938d8d;
+    font-weight: 500;
+    padding-block: 10px;
+    border-radius: 13px;
+    margin-top: 5px;
+}
+
+.btn-google:hover {
+    opacity: 0.7;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.img-google {
+    position: absolute;
+    left: 90px;
+    top: 20px;
+    max-width: 15px;
+}
+
+.img-login {
+    max-width: 34rem;
+    max-height: 30rem;
+}
+
+.p-dont {
+    color: #837f7f;
+    font-weight: 500;
+    font-size: 15px;
+    margin-top: 0;
+}
+
+.p-dont:hover {
+    cursor: pointer;
+    color: #3341bf;
+}
+
+.span-1 {
+    color: black;
+    margin-left: 1px;
+}
+
+.span-1:hover {
+    cursor: pointer;
+    color: #3341bf;
+}
+
+.banner {
+    max-width: 36rem;
+}
+
+.div-9 {
+    position: relative;
+    top: 17px;
+
+}
+
+.img-back {
+    position: absolute;
+    inset: 0;
+}
+
+.p-welcome {
+    color: white;
+    max-width: 15rem;
+    font-size: 29px;
+}
+
+.div-10 {
+    position: absolute;
+    z-index: 1;
+}
+
+.p-access {
+    color: white;
+}
+
+.div-10 {
+    text-align: end;
+    top: 22rem;
+    left: 9rem;
+}
+
+.p-password {
+    font-size: 15px;
+    align-self: flex-end;
+    margin: 0;
+}
+
+.p-password:hover {
+    cursor: pointer;
+    color: #3341bf;
+}
+
+.div-5 {
+    flex-direction: column;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.text {
+    color: red;
+    margin-top: 5px;
+    font-size: 11px;
+    margin-bottom: 0;
+}
+
+.div-15 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: solid lightgray 2px;
+    border-radius: 10px;
+    padding-inline: 24px;
+    padding-block: 17px;
+}
+
+.profile-img-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.profile-img,
+.profile-placeholder {
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+    object-fit: cover;
+    font-size: 108px;
+    color: #ccc;
+    background-color: #f1f1f1;
+
+}
+
+.upload-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    padding-block: -20px;
+    height: 27px;
+    border-radius: 4px;
+    width: 30px;
+
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+.full-width {
+    width: 100%;
+}
